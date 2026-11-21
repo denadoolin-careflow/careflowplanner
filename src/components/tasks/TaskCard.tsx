@@ -9,11 +9,14 @@ import { cn } from "@/lib/utils";
 import { haptics } from "@/lib/haptics";
 import { toast } from "sonner";
 import type { Task } from "@/lib/types";
+import type { RhythmPhase } from "@/lib/planner/rhythm-phase";
 import { TaskQuickActions } from "@/components/tasks/TaskQuickActions";
 
 interface Props {
   task: Task;
   autoDayPart: DayPart;
+  /** Optional explicit phase when the card is already grouped by phase. */
+  phase?: RhythmPhase;
   /** When provided with onToggleSelect, the check circle becomes a selection control. */
   selected?: boolean;
   onToggleSelect?: (id: string) => void;
@@ -27,7 +30,7 @@ interface Props {
  * that reveals scheduling + quick actions. Used by the Inbox and
  * Today & Upcoming so tasks look and behave the same everywhere.
  */
-export function TaskCard({ task, autoDayPart, selected, onToggleSelect, className, style }: Props) {
+export function TaskCard({ task, autoDayPart, phase: phaseOverride, selected, onToggleSelect, className, style }: Props) {
   const { updateTask, toggleTask } = useStore() as any;
   const [showMore, setShowMore] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
@@ -47,7 +50,7 @@ export function TaskCard({ task, autoDayPart, selected, onToggleSelect, classNam
   })();
 
   const dp = (task.dayPart as DayPart) ?? autoDayPart;
-  const phase = dp === "Morning" ? "plan" : dp === "Afternoon" ? "grow" : "care";
+  const phase = phaseOverride ?? (dp === "Morning" ? "plan" : dp === "Afternoon" ? "grow" : "care");
   const timeLabel = task.startTime
     ? (() => { const [h, m] = task.startTime!.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}${h < 12 ? "a" : "p"}`; })()
     : task.dayPart ?? "Anytime";

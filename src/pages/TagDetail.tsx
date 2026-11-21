@@ -9,6 +9,8 @@ import { useStore } from "@/lib/store";
 import { listNotes, createNote, type Note } from "@/lib/notes";
 import { TagChip } from "@/components/tags/TagChip";
 import { TagNotesPanel } from "@/components/tags/TagNotesPanel";
+import { TagStackedView } from "@/components/tags/TagStackedView";
+import { ViewPills } from "@/components/layout/ViewPills";
 import { TagOutline, OUTLINE_ICONS } from "@/components/tags/TagOutline";
 import { SupertagEditor } from "@/components/tags/SupertagEditor";
 import { ColorSwatchPicker, IconGroupPicker } from "@/components/tags/TagPicker";
@@ -30,7 +32,7 @@ export default function TagDetail() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [descDraft, setDescDraft] = useState<string>("");
   const [descEditing, setDescEditing] = useState(false);
-  const [view, setView] = useState<"outline" | "cards">("outline");
+  const [view, setView] = useState<"stacked" | "outline" | "cards">("stacked");
 
   const reloadNotes = () => { void listNotes().then(setNotes).catch(() => {}); };
   useEffect(() => { reloadNotes(); }, []);
@@ -188,22 +190,16 @@ export default function TagDetail() {
         )}
       </section>
 
-      <div className="flex items-center gap-1 rounded-full border border-border/60 bg-card/50 p-0.5 text-[11px] w-fit">
-        {(["outline", "cards"] as const).map(v => (
-          <button
-            key={v}
-            type="button"
-            onClick={() => setView(v)}
-            aria-pressed={view === v}
-            className={cn(
-              "rounded-full px-3 py-1 capitalize transition-colors",
-              view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
+      <ViewPills<"stacked" | "outline" | "cards">
+        items={[
+          { value: "stacked", label: "Stacked" },
+          { value: "outline", label: "Outline" },
+          { value: "cards", label: "Cards" },
+        ]}
+        value={view}
+        onChange={setView}
+        ariaLabel="Tag layout"
+      />
 
       <TagSettingsPanel
         tagName={tagName}
@@ -214,7 +210,18 @@ export default function TagDetail() {
 
 
 
-      {view === "outline" ? (
+      {view === "stacked" ? (
+        <TagStackedView
+          projects={projects}
+          tasks={tasks}
+          notes={taggedNotes}
+          tagName={tagName}
+          accent={accent}
+          onAddProject={() => void addEntity("project")}
+          onAddTask={() => void addEntity("task")}
+          onAddNote={() => void addEntity("note")}
+        />
+      ) : view === "outline" ? (
         <TagOutline
           tagName={tagName}
           accent={accent}
