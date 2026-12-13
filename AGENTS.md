@@ -1,6 +1,6 @@
 # Project architecture decisions
 
-- Shared brand marks and welcome artwork use CDN asset pointers; browser and install icons are locally resized derivatives of the same mark so all entry points stay consistent.
+- Brand marks (seal in app, petal on homepage) are CDN pointers; browser/install icons are resized seal copies.
 - The brand baseline stays active until an atmosphere is saved explicitly; saved and automatic atmosphere selections retain their existing styling.
 
 - Planner density is local; habit/routine done syncs.

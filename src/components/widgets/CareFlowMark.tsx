@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import medallion from "@/assets/brand/careflow-medallion.png.asset.json";
+import medallion from "@/assets/brand/careflow-seal-logo.png.asset.json";
 
 type Rounded = "md" | "lg" | "xl";
 

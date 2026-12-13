@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { lunarRhythmAt } from "@/lib/cosmic/lunar-rhythm";
+import petalLogo from "@/assets/brand/careflow-petal-logo.png.asset.json";
 
 /* Sections adapted from the CareFlow Moonlit Studio site. */
 
@@ -46,6 +47,7 @@ export function StudioHero() {
   return (
     <section className="mx-auto grid max-w-6xl gap-10 px-6 pt-12 md:pt-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
       <div>
+        <img src={petalLogo.url} alt="CareFlow petal logo" width={96} height={96} className="mb-4 h-20 w-20 sm:h-24 sm:w-24" />
         <Eyebrow>Plan · Grow · Care · Let go</Eyebrow>
         <h1 className="mt-4 font-display text-[40px] leading-[1.05] text-foreground sm:text-[56px] lg:text-[64px]">
           You're allowed to be cared for too.
