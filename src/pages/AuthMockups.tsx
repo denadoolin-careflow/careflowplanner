@@ -62,7 +62,7 @@ function FinePrint() {
 
 /* ---------------------------------------------------------------- A · Petal Hero */
 
-function PetalHero({ mode }: { mode: Mode }) {
+function PetalHero({ mode, device = "desktop" }: { mode: Mode; device?: Device }) {
   return (
     <div className="flex min-h-full flex-col items-center justify-center bg-background px-6 py-10">
       <Petal className="size-24" />
@@ -101,13 +101,33 @@ function PetalHero({ mode }: { mode: Mode }) {
       <p className="mt-6 text-center text-xs text-muted-foreground">
         Not ready yet? <span className="font-medium text-foreground underline underline-offset-4">Join the waitlist</span>
       </p>
+
+      <section
+        aria-label="CareFlow story and mission"
+        className={cn("mt-8 grid w-full gap-4", device === "desktop" ? "max-w-2xl sm:grid-cols-2" : "max-w-sm")}
+      >
+        <article className="rounded-3xl border border-border/50 bg-card/70 p-5 text-left">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Our story</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            It started at a kitchen table, between appointments, school forms, meals and medicine. CareFlow grew from
+            planning by the moon: a time to choose, a time to build, a time to tend, and a time to let things go.
+          </p>
+        </article>
+        <article className="rounded-3xl border border-border/50 bg-card/70 p-5 text-left">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Our mission</p>
+          <p className="mt-3 font-display text-lg italic leading-snug text-foreground">
+            To help caregivers and busy moms carry less, plan with the moon, and make room for their own care, one phase
+            at a time.
+          </p>
+        </article>
+      </section>
     </div>
   );
 }
 
 /* ---------------------------------------------------------------- B · Petal story */
 
-function PetalStory({ mode }: { mode: Mode }) {
+function PetalStory({ mode }: { mode: Mode; device?: Device }) {
   return (
     <div className="grid min-h-full grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="relative overflow-hidden bg-gradient-to-br from-[hsl(var(--rhythm-plan-tint))] via-background to-[hsl(var(--rhythm-care-tint))] p-7">
@@ -171,7 +191,7 @@ function PetalStory({ mode }: { mode: Mode }) {
 
 /* ---------------------------------------------------------------- C · Studio glass */
 
-function StudioGlass({ mode }: { mode: Mode }) {
+function StudioGlass({ mode }: { mode: Mode; device?: Device }) {
   return (
     <div className="studio min-h-full">
       <div className="relative flex min-h-full items-center justify-center overflow-hidden bg-studio-cream px-6 py-10">
@@ -296,7 +316,7 @@ export default function AuthMockups() {
                 )}
               >
                 <div className="h-full overflow-y-auto">
-                  <Render mode={mode} />
+                  <Render mode={mode} device={device} />
                 </div>
               </div>
             </section>
