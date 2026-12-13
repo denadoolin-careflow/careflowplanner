@@ -13,6 +13,7 @@ export default {
         brand: ['"Nunito Sans"', 'Fraunces', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
+        studio: { plum: "oklch(0.321 0.073 337.7 / <alpha-value>)", ink: "oklch(0.292 0.050 334.4 / <alpha-value>)", rose: "oklch(0.545 0.133 16.1 / <alpha-value>)", gold: "oklch(0.847 0.121 82.1 / <alpha-value>)", cream: "oklch(0.982 0.015 77.1 / <alpha-value>)", night: "oklch(0.260 0.063 311.6 / <alpha-value>)", plan: "oklch(0.588 0.086 142.4 / <alpha-value>)", grow: "oklch(0.724 0.136 88.2 / <alpha-value>)", care: "oklch(0.653 0.136 47.6 / <alpha-value>)", letgo: "oklch(0.575 0.154 13.3 / <alpha-value>)" },
         kitchen: { cream: "hsl(var(--kitchen-cream))", terracotta: "hsl(var(--kitchen-terracotta))", ink: "hsl(var(--kitchen-ink))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

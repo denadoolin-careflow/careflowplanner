@@ -99,6 +99,16 @@ import AdminStudio from "./pages/AdminStudio";
 import Corner from "./pages/Corner";
 import CornerPost from "./pages/CornerPost";
 import Shop from "./pages/Shop";
+import StudioLayout from "./components/studio/StudioLayout";
+import StudioPhilosophy from "./pages/studio/Philosophy";
+import StudioStory from "./pages/studio/Story";
+import StudioCareRhythm from "./pages/studio/CareRhythmPage";
+import StudioCarePetals from "./pages/studio/CarePetals";
+import StudioApp from "./pages/studio/StudioApp";
+import StudioMoonscape from "./pages/studio/Moonscape";
+import StudioCircle from "./pages/studio/Circle";
+import StudioHelp from "./pages/studio/Help";
+import StudioCommunityGuidelines from "./pages/studio/CommunityGuidelines";
 import Landing from "./pages/Landing";
 import LandingMockups from "./pages/landing-mockups";
 import InboxMockups from "./pages/InboxMockups";
@@ -191,6 +201,17 @@ const App = () => (
               <Route path="/sidebar-mockups" element={<SidebarMockups />} />
               <Route path="/inbox-row-mockups" element={<InboxRowMockups />} />
               <Route path="/tag-hub-mockups" element={<TagHubMockups />} />
+              <Route element={<StudioLayout />}>
+                <Route path="/philosophy" element={<StudioPhilosophy />} />
+                <Route path="/philosophy/story" element={<StudioStory />} />
+                <Route path="/philosophy/care-rhythm" element={<StudioCareRhythm />} />
+                <Route path="/philosophy/care-petals" element={<StudioCarePetals />} />
+                <Route path="/app" element={<StudioApp />} />
+                <Route path="/moonscape" element={<StudioMoonscape />} />
+                <Route path="/circle" element={<StudioCircle />} />
+                <Route path="/help" element={<StudioHelp />} />
+                <Route path="/community-guidelines" element={<StudioCommunityGuidelines />} />
+              </Route>
               <Route path="/corner" element={<Corner />} />
               <Route path="/corner/:slug" element={<CornerPost />} />
               <Route path="/shop" element={<Shop />} />

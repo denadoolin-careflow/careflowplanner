@@ -4329,3 +4329,44 @@ body.planner-dragging [data-radix-dialog-overlay] {
 .phase-card-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @container (min-width: 460px) { .phase-card-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 860px) { .phase-card-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* CareFlow Studio public pages (ported from Moonlit Studio), scoped to .studio */
+.studio {
+  --st-plan: oklch(0.588 0.086 142.4); --st-grow: oklch(0.724 0.136 88.2); --st-care: oklch(0.653 0.136 47.6); --st-letgo: oklch(0.575 0.154 13.3);
+  --st-p-coordinate: oklch(0.587 0.085 195.1); --st-p-cook: oklch(0.686 0.144 60.4); --st-p-clean: oklch(0.581 0.128 252.9);
+  --st-p-connect: oklch(0.574 0.165 300.8); --st-p-care: oklch(0.632 0.151 11.6); --st-p-cycle: oklch(0.548 0.151 340.2);
+  --st-p-create: oklch(0.707 0.141 88.0); --st-p-cosmic: oklch(0.514 0.158 273.2); --st-p-currency: oklch(0.612 0.126 157.9);
+  --cream: oklch(0.982 0.015 77.1); --plum: oklch(0.321 0.073 337.7); --rose: oklch(0.545 0.133 16.1); --gold: oklch(0.847 0.121 82.1);
+  --st-ink: oklch(0.292 0.050 334.4); --st-night: oklch(0.260 0.063 311.6);
+  --st-glass: oklch(0.994 0.006 84.6 / 0.58);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, oklch(0.735 0.120 3.7 / 0.34), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 35%, oklch(0.574 0.165 300.8 / 0.24), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 100%, oklch(0.847 0.121 82.1 / 0.24), transparent 60%);
+  background-attachment: fixed;
+  color: var(--st-ink);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: 17px; line-height: 1.6; overflow-x: hidden;
+}
+.studio h1, .studio h2, .studio h3, .studio h4 { font-family: "Fraunces", Georgia, serif; font-weight: 500; color: var(--plum); line-height: 1.15; }
+.studio .font-display { font-family: "Fraunces", Georgia, serif; }
+.studio .glass { background: var(--st-glass); backdrop-filter: blur(18px) saturate(150%); border: 1px solid oklch(1 0 0 / 0.72); box-shadow: 0 10px 30px oklch(0.545 0.133 16.1 / 0.12); border-radius: 24px; }
+.studio .night { background-color: var(--st-night); background-image: radial-gradient(30rem 20rem at 10% 0%, oklch(0.735 0.120 3.7 / 0.35), transparent 70%), radial-gradient(30rem 20rem at 95% 100%, oklch(0.847 0.121 82.1 / 0.28), transparent 70%); color: var(--cream); border-radius: 28px; }
+.studio .night h1, .studio .night h2, .studio .night h3 { color: var(--cream); }
+.studio .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; color: var(--rose); }
+.studio .wordmark-text { background-image: linear-gradient(90deg, var(--st-plan), var(--st-grow), var(--st-care), var(--st-letgo)); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.studio .pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.5rem; border-radius: 9999px; font-weight: 800; font-size: 15px; transition: transform .15s, background-color .15s; }
+.studio .pill:hover { transform: translateY(-1px); }
+.studio .pill-primary { background: var(--plum); color: var(--cream); }
+.studio .pill-primary:hover { background: oklch(0.38 0.08 337.7); }
+.studio .pill-cream { background: var(--cream); color: var(--plum); }
+.studio .pill-ghost { border: 1px solid hsl(var(--border)); color: var(--plum); background: oklch(1 0 0 / 0.5); }
+.studio .container-site { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 768px) { .studio .container-site { padding-inline: 32px; } }
+.studio .phase-tag[data-phase="plan"] { --phase-tag-color: var(--st-plan); }
+.studio .phase-tag[data-phase="grow"] { --phase-tag-color: var(--st-grow); }
+.studio .phase-tag[data-phase="care"] { --phase-tag-color: var(--st-care); }
+.studio .phase-tag[data-phase="letgo"] { --phase-tag-color: var(--st-letgo); }
+.studio .phase-tag { border-color: color-mix(in oklab, var(--phase-tag-color) 45%, white); background: color-mix(in oklab, var(--phase-tag-color) 8%, white); }
+.studio :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
