@@ -74,4 +74,4 @@
 - Hub phase: lib/projects/phase.ts; hub sections: project_groups + projects.group_id.
 - Project Notepad: one note (details.notepadNoteId); Files: cabinet_documents via entity_links.
 - DnD: shared lib/dnd/pointer-dnd; weekly focus = projects.details.weeklyFocus.
-- Studio pages: pages/studio + StudioLayout; look scoped to .studio and studio-* colors.
+- Studio pages: pages/studio, StudioLayout; .studio-scoped look.
