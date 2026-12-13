@@ -111,6 +111,7 @@ import StudioHelp from "./pages/studio/Help";
 import StudioCommunityGuidelines from "./pages/studio/CommunityGuidelines";
 import Landing from "./pages/Landing";
 import LandingMockups from "./pages/landing-mockups";
+import AuthMockups from "./pages/AuthMockups";
 import InboxMockups from "./pages/InboxMockups";
 import SidebarMockups from "./pages/SidebarMockups";
 import InboxRowMockups from "./pages/InboxRowMockups";
@@ -201,6 +202,7 @@ const App = () => (
               <Route path="/sidebar-mockups" element={<SidebarMockups />} />
               <Route path="/inbox-row-mockups" element={<InboxRowMockups />} />
               <Route path="/tag-hub-mockups" element={<TagHubMockups />} />
+              <Route path="/auth-mockups" element={<AuthMockups />} />
               <Route element={<StudioLayout />}>
                 <Route path="/philosophy" element={<StudioPhilosophy />} />
                 <Route path="/philosophy/story" element={<StudioStory />} />
