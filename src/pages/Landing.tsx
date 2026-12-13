@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Moon, Sparkles, Star, Quote, ChevronRight } from "lucide-react";
 import heroPhone from "@/assets/landing-hero-phone.jpg";
+import { StudioHero, StudioMission, StudioRhythm, StudioPetals, StudioOfferings } from "@/components/landing/StudioSections";
 import { CareFlowMark } from "@/components/widgets/CareFlowMark";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -86,8 +87,8 @@ function Nav() {
           <LogoLockup size={40} />
         </Link>
         <nav className="hidden items-center gap-7 text-[15px] font-semibold text-foreground/75 lg:flex">
-          <a href="#phases" className="transition-colors hover:text-primary">The Four Phases</a>
-          <a href="#features" className="transition-colors hover:text-primary">Features</a>
+          <a href="#phases" className="transition-colors hover:text-primary">Care Rhythm</a>
+          <a href="#features" className="transition-colors hover:text-primary">Care Petals</a>
           <a href="#community" className="transition-colors hover:text-primary">Community</a>
           <Link to="/corner" className="transition-colors hover:text-primary">Corner</Link>
           <Link to="/shop" className="transition-colors hover:text-primary">Shop</Link>
@@ -515,13 +516,11 @@ export default function Landing() {
       <Themed>
         <Nav />
         <main>
-          <EditableSection id="hero"><Hero /></EditableSection>
-          <EditableSection id="problem"><Problem /></EditableSection>
-          <EditableSection id="phases"><Phases /></EditableSection>
-          <EditableSection id="features"><Features /></EditableSection>
-          <EditableSection id="difference"><Difference /></EditableSection>
-          <EditableSection id="who"><Who /></EditableSection>
-          <EditableSection id="philosophy"><Philosophy /></EditableSection>
+          <EditableSection id="hero"><StudioHero /></EditableSection>
+          <EditableSection id="philosophy"><StudioMission /></EditableSection>
+          <EditableSection id="phases"><StudioRhythm /></EditableSection>
+          <EditableSection id="features"><StudioPetals /></EditableSection>
+          <EditableSection id="difference"><StudioOfferings /></EditableSection>
           <EditableSection id="community"><Community /></EditableSection>
           <EditableSection id="corner"><CornerSection /></EditableSection>
           <EditableSection id="club"><ClubSection /></EditableSection>
