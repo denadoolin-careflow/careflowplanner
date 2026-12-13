@@ -9,10 +9,11 @@ import cookIcon from "@/assets/petals/cook.png.asset.json";
 import currencyIcon from "@/assets/petals/currency.png.asset.json";
 import cleanIcon from "@/assets/petals/clean.png.asset.json";
 import coordinateIcon from "@/assets/petals/coordinate.png.asset.json";
+import cosmicIcon from "@/assets/petals/cosmic.png.asset.json";
 import createIcon from "@/assets/petals/create.png.asset.json";
 
 // Founder-supplied petal icons; petals without an image fall back to a drawn line icon.
-const petalImages: Partial<Record<PetalKey, string>> = { connect: connectIcon.url, cycle: cycleIcon.url, care: careIcon.url, cook: cookIcon.url, currency: currencyIcon.url, clean: cleanIcon.url, coordinate: coordinateIcon.url, create: createIcon.url };
+const petalImages: Partial<Record<PetalKey, string>> = { connect: connectIcon.url, cycle: cycleIcon.url, care: careIcon.url, cook: cookIcon.url, currency: currencyIcon.url, clean: cleanIcon.url, coordinate: coordinateIcon.url, create: createIcon.url, cosmic: cosmicIcon.url };
 
 export const phaseIcons: Record<PhaseKey, LucideIcon> = { plan: Sprout, grow: Sun, care: Heart, letgo: Moon };
 export const petalIcons: Record<PetalKey, LucideIcon> = {
