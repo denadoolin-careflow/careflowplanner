@@ -74,4 +74,4 @@
 - Hub phase: lib/projects/phase.ts; hub sections: project_groups + projects.group_id.
 - Project Notepad: one note (details.notepadNoteId); Files: cabinet_documents via entity_links.
 - DnD: shared lib/dnd/pointer-dnd; weekly focus = projects.details.weeklyFocus.
-- Studio public pages (/philosophy*, /app, /moonscape, /circle, /help, /community-guidelines) live in pages/studio under StudioLayout; their look is scoped to .studio CSS and studio-* Tailwind colors so the app theme is untouched, and signups reuse join_careflow_club.
+- Studio pages: pages/studio + StudioLayout; look scoped to .studio and studio-* colors.
