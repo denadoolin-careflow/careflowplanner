@@ -10,7 +10,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { RefreshCw, ExternalLink, AlertTriangle, Copy, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import welcomeArtwork from "@/assets/brand/careflow-welcome.png.asset.json";
+import petalLogo from "@/assets/brand/careflow-petal-logo.png.asset.json";
+import sealLogo from "@/assets/brand/careflow-seal-logo.png.asset.json";
+
+const PHASES = [
+  { id: "plan", label: "Plan" },
+  { id: "grow", label: "Grow" },
+  { id: "care", label: "Care" },
+  { id: "letgo", label: "Let go" },
+] as const;
 
 // Detect known in-app browsers that block Google OAuth (Instagram/Facebook/
 // TikTok/LinkedIn webviews). These don't let users complete sign-in and just
@@ -172,98 +180,130 @@ export default function Auth() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground">
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-4 py-10">
-        <Link to="/" aria-label="CareFlow — Plan, Grow, Care, Let go" className="mb-6 block w-full overflow-hidden rounded-md">
-          <img src={welcomeArtwork.url} alt="Careflow — Plan ✦ Grow ✦ Care ✦ Let go" width={1774} height={887} className="block aspect-[2/1] w-full object-contain" />
-        </Link>
-
-        <div className="w-full rounded-3xl border border-border/50 bg-card/85 p-6 shadow-cozy backdrop-blur-md sm:p-8">
-          <div className="mb-5 text-center">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              {tab === "signin" ? "Welcome back" : "Create your account"}
-            </p>
-            <h1 className="mt-1 font-display text-2xl text-foreground sm:text-3xl">
-              {tab === "signin" ? "Sign in to CareFlow" : "Start your CareFlow"}
-            </h1>
-          </div>
-
-          {inApp && (
-            <div className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
-              <div className="mb-1 flex items-center gap-1.5 font-semibold">
-                <ExternalLink className="h-3.5 w-3.5" /> Open in your browser
-              </div>
-              You're inside the <strong>{inApp}</strong> in-app browser. Google sign-in won't work here.
-              Tap the menu (•••) and choose <em>Open in Safari/Chrome</em>, then sign in.
-            </div>
-          )}
-          {oauthError && (
-            <div className="mb-4 rounded-2xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
-              <div className="mb-1 flex items-center gap-1.5 font-semibold">
-                <AlertTriangle className="h-3.5 w-3.5" /> Google sign-in didn't complete
-              </div>
-              <p className="mb-2 leading-relaxed text-destructive/90">{oauthError}</p>
-              <p className="mb-2 leading-relaxed text-destructive/80">
-                Try again, or use email + password below. On mobile this can also be caused by pop-up blockers or private browsing.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" className="h-8" onClick={signInGoogle} disabled={busy}>
-                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Retry Google
-                </Button>
-                <Button size="sm" variant="outline" className="h-8" onClick={copyCurrentUrl}>
-                  <Copy className="mr-1.5 h-3.5 w-3.5" /> Copy link
-                </Button>
-                <Button size="sm" variant="outline" className="h-8" onClick={sendMagicLink} disabled={busy}>
-                  <Mail className="mr-1.5 h-3.5 w-3.5" /> Email me a link
-                </Button>
-              </div>
-            </div>
-          )}
-          <Tabs value={tab} onValueChange={(v) => setTab(v as "signin" | "signup")}>
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="signin">Sign in</TabsTrigger>
-              <TabsTrigger value="signup">Create account</TabsTrigger>
-            </TabsList>
-            <TabsContent value="signin" className="space-y-3 pt-4">
-              <div className="space-y-1.5"><Label>Email</Label><Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="h-11 text-base" value={email} onChange={e => setEmail(e.target.value)} /></div>
-              <div className="space-y-1.5"><Label>Password</Label><Input type="password" autoComplete="current-password" className="h-11 text-base" value={password} onChange={e => setPassword(e.target.value)} /></div>
-              <Button className="w-full" disabled={busy} onClick={signIn}>{busy ? "Signing in…" : "Sign in"}</Button>
-              <button
-                type="button"
-                onClick={sendMagicLink}
-                disabled={busy}
-                className="block w-full text-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-              >
-                Forgot password? Email me a magic link instead
-              </button>
-            </TabsContent>
-            <TabsContent value="signup" className="space-y-3 pt-4">
-              <div className="space-y-1.5"><Label>Your name</Label><Input autoComplete="name" className="h-11 text-base" value={name} onChange={e => setName(e.target.value)} placeholder="What should we call you?" /></div>
-              <div className="space-y-1.5"><Label>Email</Label><Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="h-11 text-base" value={email} onChange={e => setEmail(e.target.value)} /></div>
-              <div className="space-y-1.5"><Label>Password</Label><Input type="password" autoComplete="new-password" className="h-11 text-base" value={password} onChange={e => setPassword(e.target.value)} /></div>
-              <Button className="w-full" disabled={busy} onClick={signUp}>{busy ? "Creating…" : "Create account"}</Button>
-            </TabsContent>
-          </Tabs>
-          <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wider text-muted-foreground">
-            <div className="h-px flex-1 bg-border" /> or <div className="h-px flex-1 bg-border" />
-          </div>
-          <Button variant="outline" className="h-11 w-full text-base" disabled={busy} onClick={signInGoogle}>
-            Continue with Google
-          </Button>
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            By continuing you agree to our{" "}
-            <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">Terms</Link>
-            {" "}and{" "}
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">Privacy Policy</Link>.
-          </p>
-        </div>
-
-        <p className="mt-6 text-center text-xs text-muted-foreground">
-          Not ready yet?{" "}
-          <Link to="/waitlist" className="font-medium text-foreground underline underline-offset-4">
-            Join the waitlist
+    <div className="min-h-screen w-full overflow-x-hidden bg-background text-foreground">
+      <div className="grid min-h-screen grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        <section className="relative flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[hsl(var(--rhythm-plan-tint))] via-background to-[hsl(var(--rhythm-care-tint))] px-7 py-9 sm:p-10 lg:px-16">
+          <Link to="/" aria-label="CareFlow home" className="relative z-10 flex items-center gap-3 self-start rounded-lg">
+            <img src={petalLogo.url} alt="CareFlow petal logo" className="size-14 object-contain" />
+            <span className="font-display text-3xl text-foreground">CareFlow</span>
           </Link>
-        </p>
+
+          <div className="relative z-10 mt-9 max-w-md">
+            <p className="font-display text-3xl leading-tight text-foreground sm:text-4xl">
+              You're allowed to be cared for too.
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
+              We help the people who hold everything together plan with a gentler rhythm, so care flows back to them too.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {PHASES.map((phase) => (
+                <span
+                  key={phase.id}
+                  className="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+                  style={{ background: `hsl(var(--rhythm-${phase.id}-tint))`, color: `hsl(var(--rhythm-${phase.id}-deep))` }}
+                >
+                  {phase.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <img
+            src={sealLogo.url}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-12 -right-10 size-48 rounded-full opacity-20"
+          />
+        </section>
+
+        <main className="flex flex-col justify-center bg-card px-5 py-10 sm:px-8 lg:px-16">
+          <div className="mx-auto w-full max-w-md">
+            <div className="mb-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+                {tab === "signin" ? "Welcome back" : "Create your account"}
+              </p>
+              <h1 className="mt-1 font-display text-2xl text-foreground sm:text-3xl">
+                {tab === "signin" ? "Sign in to your planner" : "Start your CareFlow"}
+              </h1>
+            </div>
+
+            {inApp && (
+              <div className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
+                <div className="mb-1 flex items-center gap-1.5 font-semibold">
+                  <ExternalLink className="h-3.5 w-3.5" /> Open in your browser
+                </div>
+                You're inside the <strong>{inApp}</strong> in-app browser. Google sign-in won't work here.
+                Tap the menu (•••) and choose <em>Open in Safari/Chrome</em>, then sign in.
+              </div>
+            )}
+            {oauthError && (
+              <div className="mb-4 rounded-2xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+                <div className="mb-1 flex items-center gap-1.5 font-semibold">
+                  <AlertTriangle className="h-3.5 w-3.5" /> Google sign-in didn't complete
+                </div>
+                <p className="mb-2 leading-relaxed text-destructive/90">{oauthError}</p>
+                <p className="mb-2 leading-relaxed text-destructive/80">
+                  Try again, or use email + password below. On mobile this can also be caused by pop-up blockers or private browsing.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" className="h-8" onClick={signInGoogle} disabled={busy}>
+                    <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Retry Google
+                  </Button>
+                  <Button size="sm" variant="outline" className="h-8" onClick={copyCurrentUrl}>
+                    <Copy className="mr-1.5 h-3.5 w-3.5" /> Copy link
+                  </Button>
+                  <Button size="sm" variant="outline" className="h-8" onClick={sendMagicLink} disabled={busy}>
+                    <Mail className="mr-1.5 h-3.5 w-3.5" /> Email me a link
+                  </Button>
+                </div>
+              </div>
+            )}
+            <Tabs value={tab} onValueChange={(v) => setTab(v as "signin" | "signup")}>
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="signin">Sign in</TabsTrigger>
+                <TabsTrigger value="signup">Create account</TabsTrigger>
+              </TabsList>
+              <TabsContent value="signin" className="space-y-3 pt-4">
+                <div className="space-y-1.5"><Label>Email</Label><Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="h-11 text-base" value={email} onChange={e => setEmail(e.target.value)} /></div>
+                <div className="space-y-1.5"><Label>Password</Label><Input type="password" autoComplete="current-password" className="h-11 text-base" value={password} onChange={e => setPassword(e.target.value)} /></div>
+                <Button className="w-full" disabled={busy} onClick={signIn}>{busy ? "Signing in…" : "Sign in"}</Button>
+                <button
+                  type="button"
+                  onClick={sendMagicLink}
+                  disabled={busy}
+                  className="block min-h-11 w-full text-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  Forgot password? Email me a magic link instead
+                </button>
+              </TabsContent>
+              <TabsContent value="signup" className="space-y-3 pt-4">
+                <div className="space-y-1.5"><Label>Your name</Label><Input autoComplete="name" className="h-11 text-base" value={name} onChange={e => setName(e.target.value)} placeholder="What should we call you?" /></div>
+                <div className="space-y-1.5"><Label>Email</Label><Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} className="h-11 text-base" value={email} onChange={e => setEmail(e.target.value)} /></div>
+                <div className="space-y-1.5"><Label>Password</Label><Input type="password" autoComplete="new-password" className="h-11 text-base" value={password} onChange={e => setPassword(e.target.value)} /></div>
+                <Button className="w-full" disabled={busy} onClick={signUp}>{busy ? "Creating…" : "Create account"}</Button>
+              </TabsContent>
+            </Tabs>
+            <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wider text-muted-foreground">
+              <div className="h-px flex-1 bg-border" /> or <div className="h-px flex-1 bg-border" />
+            </div>
+            <Button variant="outline" className="h-11 w-full text-base" disabled={busy} onClick={signInGoogle}>
+              Continue with Google
+            </Button>
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              By continuing you agree to our{" "}
+              <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">Terms</Link>
+              {" "}and{" "}
+              <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">Privacy Policy</Link>.
+            </p>
+
+            <p className="mt-6 text-center text-xs text-muted-foreground">
+              Not ready yet?{" "}
+              <Link to="/waitlist" className="font-medium text-foreground underline underline-offset-4">
+                Join the waitlist
+              </Link>
+            </p>
+          </div>
+        </main>
       </div>
     </div>
   );
