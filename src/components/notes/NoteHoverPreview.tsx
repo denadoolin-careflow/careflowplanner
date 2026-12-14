@@ -1,6 +1,7 @@
 import { format, parseISO } from "date-fns";
 import { Pin, PinOff, Link2, Tag as TagIcon, ExternalLink, Pencil, Trash2, Archive, ArchiveRestore } from "lucide-react";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { Portal as HoverCardPortal } from "@radix-ui/react-hover-card";
 import { Button } from "@/components/ui/button";
 import { resolveNoteIcon, getLucideIcon } from "@/lib/note-icons";
 import { getNoteCoverCss } from "@/lib/note-covers";
@@ -44,11 +45,15 @@ export function NoteHoverPreview({
   return (
     <HoverCard openDelay={openDelay} closeDelay={80}>
       <HoverCardTrigger asChild>{children}</HoverCardTrigger>
+      <HoverCardPortal>
       <HoverCardContent
         side={side}
         align="start"
         sideOffset={10}
-        className="max-h-[75vh] min-h-56 w-96 min-w-72 max-w-[calc(100vw-2rem)] resize overflow-auto rounded-2xl border-border/60 bg-card/95 p-0 shadow-xl backdrop-blur"
+        avoidCollisions
+        collisionPadding={16}
+        sticky="always"
+        className="z-[80] max-h-[75vh] min-h-56 w-96 min-w-72 max-w-[calc(100vw-2rem)] resize overflow-auto rounded-2xl border-border/60 bg-card/95 p-0 shadow-xl backdrop-blur"
       >
         {note.coverUrl ? (
           <div
@@ -168,6 +173,7 @@ export function NoteHoverPreview({
           )}
         </div>
       </HoverCardContent>
+      </HoverCardPortal>
     </HoverCard>
   );
 }
