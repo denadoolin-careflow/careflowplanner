@@ -81,6 +81,13 @@ export function RailTodaySidebar({ onNavigate }: { onNavigate?: () => void }) {
     else { setSel(id); setPanelOpen(true); }
   };
   const hover = (id: string) => { if (showPanel) setSel(id); };
+  // Auto-hide the flyout after choosing a page (tablet/desktop); the rail icons stay.
+  const [lastPath, setLastPath] = useState(pathname);
+  useEffect(() => {
+    if (pathname === lastPath) return;
+    setLastPath(pathname);
+    if (!onNavigate) setPanelOpenRaw(false);
+  }, [pathname, lastPath, onNavigate]);
 
   const dateStr = now.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
   const timeStr = now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
